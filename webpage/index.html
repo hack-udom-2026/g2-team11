@@ -7,16 +7,63 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>การบ้านของน้องโอลีฟฟฟฟฟฟี</h1>
+  <div class="scene" aria-hidden="true">
+    <div class="ambient ambient-a"></div>
+    <div class="ambient ambient-b"></div>
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+    <div class="orb orb-c"></div>
+    <div class="ring ring-a"></div>
+    <div class="ring ring-b"></div>
+  </div>
 
-  <input id="homework-input" type="text" placeholder="พิมพ์การบ้าน">
-  <button id="add-button">เพิ่ม</button>
+  <main class="shell">
+    <header class="hero">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> สตูดิโอการบ้านส่วนตัว</p>
+      <h1>การบ้านของน้องโอลีฟฟฟฟฟฟี</h1>
+      <p class="subtitle">พื้นที่เล็ก ๆ สำหรับจัดระเบียบทุกวัน อย่างนุ่มนวล</p>
+    </header>
 
-  <ul id="homework-list">
-    <li><span>ทำแบบฝึกหัดคณิตศาสตร์</span> <button>ลบ</button></li>
-    <li><span>อ่านหนังสือภาษาไทย</span> <button>ลบ</button></li>
-    <li><span>ส่งรายงานวิทยาศาสตร์</span> <button>ลบ</button></li>
-  </ul>
+    <section class="dashboard" aria-label="รายการการบ้าน">
+      <div class="dashboard-top">
+        <div>
+          <p class="section-label">รายการวันนี้</p>
+          <p class="section-caption" id="progress-text">กำลังโหลด...</p>
+        </div>
+        <div class="progress-ring" id="progress-ring">
+          <span id="progress-percent">0%</span>
+        </div>
+      </div>
+
+      <form class="composer" id="composer">
+        <label class="sr-only" for="homework-input">ชื่อการบ้านใหม่</label>
+        <input id="homework-input" type="text" placeholder="เพิ่มการบ้านใหม่..." autocomplete="off">
+        <button id="add-button" type="submit">เพิ่ม<span aria-hidden="true">+</span></button>
+      </form>
+
+      <ul id="homework-list" aria-live="polite"></ul>
+      <p class="empty-state" id="empty-state" hidden>ยังไม่มีรายการการบ้าน เพิ่มรายการแรกได้เลย</p>
+    </section>
+
+    <p class="footer-note">กดที่ชื่อเพื่อแก้ไข · ทำเครื่องหมายเพื่อบอกว่าเสร็จแล้ว</p>
+  </main>
+
+  <svg id="cat" viewBox="0 0 80 80" width="56" height="56" aria-hidden="true">
+    <path d="M58 60 Q76 54 70 38" fill="none" stroke="#e08a3c" stroke-width="7" stroke-linecap="round"/>
+    <ellipse cx="40" cy="58" rx="19" ry="15" fill="#f2a65a"/>
+    <ellipse cx="31" cy="71" rx="6" ry="4" fill="#f2a65a"/>
+    <ellipse cx="49" cy="71" rx="6" ry="4" fill="#f2a65a"/>
+    <polygon points="19,30 22,9 36,23" fill="#f2a65a"/>
+    <polygon points="61,30 58,9 44,23" fill="#f2a65a"/>
+    <polygon points="23,26 24,15 32,23" fill="#f7b7b2"/>
+    <polygon points="57,26 56,15 48,23" fill="#f7b7b2"/>
+    <circle cx="40" cy="34" r="22" fill="#f2a65a"/>
+    <circle cx="32" cy="32" r="3" fill="#222"/>
+    <circle cx="48" cy="32" r="3" fill="#222"/>
+    <polygon points="37,40 43,40 40,43" fill="#e07a7a"/>
+    <path d="M40 43 Q37 47 34 44 M40 43 Q43 47 46 44" fill="none" stroke="#222" stroke-width="1.5"/>
+    <path d="M18 38 L28 40 M18 44 L28 43 M62 38 L52 40 M62 44 L52 43" stroke="#222" stroke-width="1.5"/>
+  </svg>
 
   <script src="script.js"></script>
 </body>
